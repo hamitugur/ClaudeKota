@@ -1,6 +1,6 @@
 # ClaudeKota
 
-Claude kullanım kotasını (5 saatlik oturum ve haftalık limit) macOS menü çubuğunda veya Windows sistem tepsisinde gösteren küçük bir uygulama.
+Claude kullanım kotasını (5 saatlik oturum ve haftalık limit) macOS menü çubuğunda gösteren küçük bir uygulama. Deneysel bir Windows sürümü de vardır ([aşağıda](#windows-deneysel)).
 
 ```
 🟠 M 74/19 · H 4/62
@@ -16,7 +16,7 @@ Claude kullanım kotasını (5 saatlik oturum ve haftalık limit) macOS menü ç
 - **Sadece claude.ai ile konuşur.** Üçüncü taraf sunucu, analitik veya telemetri yoktur.
 - **İki hesap desteği.** Her hesabın oturumu ayrı bir WebKit veri deposunda tutulur.
 - **Girişte başlatma** seçeneği menüden açılıp kapatılabilir.
-- macOS: tek Swift dosyası, Xcode projesi gerekmez. Windows: tek C# dosyası (WinForms + WebView2).
+- Tek Swift dosyası, Xcode projesi gerekmez.
 
 ## macOS
 
@@ -44,7 +44,22 @@ bash kur.sh
 
 İkinci hesap için menüden **İkinci hesap ekle**'yi seçip aynı adımları izleyin.
 
-## Windows
+## Sorun giderme
+
+| Gösterge | Anlamı | Çözüm |
+|---|---|---|
+| `⚠︎ giriş` | Oturum yok veya süresi dolmuş | Menüden **Giriş yap / doğrula** |
+| `⚠︎ cf` | Cloudflare doğrulaması bitmedi | Menüden **Giriş yap / doğrula**, pencerede doğrulamayı tamamlayın |
+| `⚠︎ ağ` | claude.ai'ye ulaşılamadı | İnternet bağlantısını kontrol edin |
+| Giriş penceresi boş kalıyor | Hesabın oturum verisi bozulmuş | Uygulamadan çıkın, `defaults delete local.claudekota store-B` (ilk hesap için `store-A`), sonra uygulamayı yeniden açın |
+
+Görünen hesap adları kodun başındaki `displayNames` sözlüğünden değiştirilebilir.
+
+## Windows (deneysel)
+
+> ⚠️ **Bu sürüm gerçek bir Windows bilgisayarda ve gerçek bir hesapla test edilmedi.** Yalnızca GitHub Actions'taki otomatik testten geçti: derleniyor, açılıyor, claude.ai'ye bağlanıyor, giriş penceresini ve menüyü doğru gösteriyor. Giriş yapıp kotanın gelmesi denenmedi. Sorun yaşarsanız lütfen bir issue açın.
+
+Kaynak kod `windows/` klasöründedir (C#, WinForms + WebView2).
 
 Windows'ta görev çubuğuna yazı konamadığı için her hesap sistem tepsisinde renkli küçük bir simge olarak görünür. Simgenin içindeki sayı 5 saatlik oturum yüzdesidir, rengi oturum ve haftalık kullanımdan yüksek olanına göre değişir. Simgenin üzerine gelince ayrıntılar, tıklayınca menü açılır.
 
@@ -72,17 +87,6 @@ Giriş penceresi boş kalırsa uygulamadan çıkıp `%LOCALAPPDATA%\ClaudeKota\W
 ### Otomatik test
 
 `windows/` klasöründe her değişiklikte GitHub Actions, uygulamayı bir Windows makinesinde derler, test modunda (`ClaudeKota.exe --selftest <klasör>`) çalıştırır ve log ile ekran görüntülerini `windows-test` dalına yazar.
-
-## Sorun giderme (macOS ve Windows)
-
-| Gösterge | Anlamı | Çözüm |
-|---|---|---|
-| `⚠︎ giriş` | Oturum yok veya süresi dolmuş | Menüden **Giriş yap / doğrula** |
-| `⚠︎ cf` | Cloudflare doğrulaması bitmedi | Menüden **Giriş yap / doğrula**, pencerede doğrulamayı tamamlayın |
-| `⚠︎ ağ` | claude.ai'ye ulaşılamadı | İnternet bağlantısını kontrol edin |
-| Giriş penceresi boş kalıyor | Hesabın oturum verisi bozulmuş | Uygulamadan çıkın, `defaults delete local.claudekota store-B` (ilk hesap için `store-A`), sonra uygulamayı yeniden açın |
-
-Görünen hesap adları kodun başındaki `displayNames` sözlüğünden değiştirilebilir.
 
 ## Not
 
