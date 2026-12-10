@@ -1,0 +1,75 @@
+name: Windows derleme ve test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Derle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force test-sonuc | Out-Null
+          dotnet publish windows/ClaudeKota.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out 2>&1 |
+            Tee-Object -FilePath test-sonuc/derleme.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: WebView2 Runtime kontrol
+        shell: pwsh
+        run: |
+          $keys = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+                  'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $v = $keys | ForEach-Object { (Get-ItemProperty $_ -ErrorAction SilentlyContinue).pv } | Select-Object -First 1
+          "WebView2 Runtime: $(if ($v) { $v } else { 'YOK' })" | Tee-Object -FilePath test-sonuc/ortam.txt
+
+      - name: Uygulamayı test modunda çalıştır
+        shell: pwsh
+        run: |
+          $dir = Join-Path $PWD 'test-sonuc'
+          $p = Start-Process -FilePath out\ClaudeKota.exe -ArgumentList '--selftest', "`"$dir`"" -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); 'ZAMAN AŞIMI: uygulama 3 dakikada kapanmadı' | Add-Content test-sonuc/sonuc.txt }
+          else { "Çıkış kodu: $($p.ExitCode)" | Add-Content test-sonuc/sonuc.txt }
+          Get-Content test-sonuc/sonuc.txt
+          if (Test-Path test-sonuc/log.txt) { Get-Content test-sonuc/log.txt } else { 'log.txt oluşmadı' }
+
+      - name: Exe'yi yükle
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeKota-windows
+          path: out/ClaudeKota.exe
+
+      - name: Sonuçları windows-test dalına yaz
+        if: always()
+        shell: pwsh
+        run: |
+          $sha = git rev-parse --short HEAD
+          $tmp = Join-Path $env:RUNNER_TEMP 'sonuc'
+          New-Item -ItemType Directory -Force $tmp | Out-Null
+          if (Test-Path test-sonuc) { Copy-Item -Recurse -Force test-sonuc/* $tmp }
+          "kaynak commit: $sha`ndurum: ${{ job.status }}" | Set-Content (Join-Path $tmp 'kaynak.txt')
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git checkout --orphan windows-test
+          git rm -rf . -q
+          git clean -fdxq
+          Copy-Item -Recurse -Force "$tmp/*" .
+          git add -A
+          git commit -m "Windows test sonucu ($sha)" -q
+          git push -f origin windows-test
