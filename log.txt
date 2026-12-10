@@ -1,0 +1,33 @@
+10:31:05 Test başladı — Windows 10.0.26100.0, .NET 8.0.34
+10:31:05 simge örnekleri kaydedildi
+10:31:07 [H] WebView2 hazır (sürüm 158.0.4370.45)
+10:31:07 [M] WebView2 hazır (sürüm 158.0.4370.45)
+10:31:09 [H] sayfa yüklendi: https://claude.ai/api/organizations (başarılı=False, hata=Unknown)
+10:31:09 [M] sayfa yüklendi: https://claude.ai/api/organizations (başarılı=False, hata=Unknown)
+10:31:09 [H] /api/organizations → HTTP 403
+10:31:09 [H] hata: Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin
+10:31:09 [M] /api/organizations → HTTP 403
+10:31:09 [M] hata: Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin
+10:31:45 DURUM M: webview=True mod=Idle hata=Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin son_api=/api/organizations → HTTP 403
+10:31:45 DURUM H: webview=True mod=Idle hata=Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin son_api=/api/organizations → HTTP 403
+10:31:45 TOOLTIP: ClaudeKota — Hesap M | ⚠ giriş: menüden giriş yap / doğrula
+10:31:45 TOOLTIP: ClaudeKota — Hesap H | ⚠ giriş: menüden giriş yap / doğrula
+10:31:45 MENÜ: Hesap M
+10:31:45 MENÜ: ⚠ Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin
+10:31:45 MENÜ: Hesap M: Giriş yap / doğrula
+10:31:45 MENÜ: Hesap M: Panodaki giriş bağlantısını aç
+10:31:45 MENÜ: Hesap H
+10:31:45 MENÜ: ⚠ Giriş gerekli — menüden 'giriş yap / doğrula'yı seçin
+10:31:45 MENÜ: Hesap H: Giriş yap / doğrula
+10:31:45 MENÜ: Hesap H: Panodaki giriş bağlantısını aç
+10:31:45 MENÜ: Şimdi yenile
+10:31:45 MENÜ: Kullanım sayfasını aç
+10:31:45 MENÜ: İkinci hesabı kaldır
+10:31:45 MENÜ: Windows açılışında başlat
+10:31:45 MENÜ: Çıkış
+10:31:45 ekran görüntüsü: 1-masaustu.png
+10:31:46 [M] sayfa yüklendi: https://claude.ai/login (başarılı=True, hata=Unknown)
+10:32:05 Giriş penceresi açık mı: True
+10:32:05 ekran görüntüsü: 2-giris-penceresi.png
+10:32:07 ekran görüntüsü: 3-menu.png
+10:32:07 TEST TAMAMLANDI
